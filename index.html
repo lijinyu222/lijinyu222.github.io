@@ -2084,7 +2084,8 @@ function initDataCards(root){
       if(tip)tip.textContent=el.getAttribute("data-tip")||"";
       var n=el.getAttribute("data-num")||"";
       if(picked){picked.textContent=n;picked.classList.toggle("show",!!n);}
-      food.classList.toggle("hot",!!n);
+      /* 选中态只写 picked，绝不可复用 .hot ——那是热区按钮的 position:absolute 类，会让整张夹页脱离文档流浮回首屏 */
+      food.classList.toggle("picked",!!n);
     }
     all.forEach(function(el){el.addEventListener("click",function(){pick(el.getAttribute("data-key"),el);},false);});
   }
